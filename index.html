@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Accesso</title>
+  <title>Buon Natale 🎄</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,28 +12,59 @@
 
     body {
       margin: 0;
-      padding: 24px 16px;
-      background: #f5f5f7;
-      color: #1d1d1f;
+      padding: 32px 16px;
+      background: radial-gradient(circle at top, #1b4332 0%, #0d261c 60%, #071711 100%);
+      color: #2b2118;
       display: flex;
       justify-content: center;
       align-items: flex-start;
       min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Neve animata */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: rgba(255, 255, 255, 0.8);
+      user-select: none;
+      pointer-events: none;
+      z-index: 0;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
     }
 
     .card {
-      background: #ffffff;
-      max-width: 760px;
+      position: relative;
+      z-index: 1;
+      background: #fffdf9;
+      max-width: 780px;
       width: 100%;
-      padding: 32px;
-      border-radius: 16px;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      padding: 36px 32px;
+      border-radius: 18px;
+      border: 2px solid #d4af37;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-deco {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 6px;
     }
 
     h1 {
-      margin-top: 0;
-      font-size: 1.6rem;
+      margin: 0 0 24px 0;
+      font-size: 1.8rem;
       text-align: center;
+      color: #9b1b30;
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0.5px;
     }
 
     .field-group {
@@ -44,55 +75,59 @@
       display: block;
       font-weight: 600;
       margin-bottom: 8px;
+      color: #1b4332;
     }
 
     #username {
       width: 100%;
       padding: 12px 14px;
       font-size: 1rem;
-      border: 1.5px solid #d2d2d7;
+      border: 1.5px solid #d6cbb8;
       border-radius: 10px;
+      background: #ffffff;
       outline: none;
+      transition: border-color 0.2s;
     }
 
     #username:focus {
-      border-color: #0071e3;
+      border-color: #9b1b30;
     }
 
     .password-text {
-      line-height: 2.2;
-      font-size: 1.02rem;
-      background: #fafafa;
-      padding: 20px;
+      line-height: 2.25;
+      font-size: 1.03rem;
+      background: #faf6ee;
+      padding: 22px;
       border-radius: 12px;
-      border: 1px solid #e5e5ea;
+      border: 1px solid #e6dcc8;
     }
 
     .blank {
       border: none;
-      border-bottom: 2px solid #86868b;
+      border-bottom: 2px solid #b5944c;
       background: transparent;
       padding: 2px 6px;
       margin: 0 2px;
       font-size: 1rem;
-      width: 115px;
+      width: 125px;
       text-align: center;
+      color: #2b2118;
       outline: none;
       transition: border-color 0.2s, background-color 0.2s;
     }
 
     .blank:focus {
-      border-bottom-color: #0071e3;
-      background: #eef6ff;
+      border-bottom-color: #9b1b30;
+      background: #fff3d6;
     }
 
     .blank.correct {
-      border-bottom-color: #28a745;
-      background: #eafaf1;
+      border-bottom-color: #2d6a4f;
+      background: #e6f4ea;
     }
 
     .blank.wrong {
-      border-bottom-color: #dc3545;
+      border-bottom-color: #b02a37;
       background: #fdecea;
     }
 
@@ -100,22 +135,28 @@
       margin-top: 24px;
       width: 100%;
       padding: 14px;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 600;
       color: #fff;
-      background: #0071e3;
-      border: none;
+      background: linear-gradient(135deg, #b02a37 0%, #8b1526 100%);
+      border: 1px solid #d4af37;
       border-radius: 10px;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(139, 21, 38, 0.3);
+      transition: transform 0.1s, opacity 0.2s;
     }
 
     button:hover {
-      background: #005bb5;
+      opacity: 0.93;
+    }
+
+    button:active {
+      transform: scale(0.99);
     }
 
     #error-msg {
       margin-top: 14px;
-      color: #dc3545;
+      color: #b02a37;
       font-weight: 500;
       text-align: center;
       min-height: 24px;
@@ -124,7 +165,7 @@
     /* Pagina successiva nascosta finché il login non riesce */
     #secret-page {
       display: none;
-      min-height: 300px;
+      min-height: 320px;
     }
   </style>
 </head>
@@ -132,7 +173,8 @@
 
   <!-- SCHERMATA DI LOGIN -->
   <div class="card" id="login-section">
-    <h1>Accedi</h1>
+    <div class="header-deco">❄️ 🎄 ✨</div>
+    <h1>Buon Natale</h1>
 
     <form id="login-form">
       <div class="field-group">
@@ -143,41 +185,32 @@
       <div class="field-group">
         <label>Password (completa il testo)</label>
         <div class="password-text">
-          Scusa se tu rispondo <input class="blank" type="text" data-answer="adesso">,
-          ma <input class="blank" type="text" data-answer="come"> ti avevo
-          <input class="blank" type="text" data-answer="detto"> a me
-          <input class="blank" type="text" data-answer="qua">
-          <input class="blank" type="text" data-answer="prende"> per un cazzo.
-          Il <input class="blank" type="text" data-answer="fatto"> di tu mi
-          <input class="blank" type="text" data-answer="ringrazi"> per non
-          <input class="blank" type="text" data-answer="abbandonata"> quando come tu
-          <input class="blank" type="text" data-answer="dici"> ti sei
-          <input class="blank" type="text" data-answer="cavata"> dalle
-          <input class="blank" type="text" data-answer="palle"> non ha
-          <input class="blank" type="text" data-answer="senso"> perché come fa
-          <input class="blank" type="text" data-answer="piacere"> a te
-          <input class="blank" type="text" data-answer="scrivere"> a me fa
-          <input class="blank" type="text" data-answer="piacere">
-          <input class="blank" type="text" data-answer="anche"> a me
-          <input class="blank" type="text" data-answer="scrivere"> a te.
+          Scusa se tu rispondo adesso, ma come ti avevo detto a me qua prende per un cazzo.
+          Il fatto che tu mi ringrazi per non averti <input class="blank" type="text" data-answer="abbandonata">
+          quando come dici te ti sei cavata dalle palle non ha senso perché come fa
+          <input class="blank" type="text" data-answer="piacere"> a te scrivere a me fa piacere anche a me scrivere a te.
           Da questo lato <input class="blank" type="text" data-answer="ringrazio"> pure io arianna,
-          e <input class="blank" type="text" data-answer="penso"> che se ci conosciamo grazie a lei mi viene da dire che questa è l'unica cosa che di buono a fatto nell'estate.
-          Il fatto di avere questo rapporto in così poco tempo, non so te, ma secondo me è una
-          <input class="blank" type="text" data-answer="bellissima"> anche perché io
-          <input class="blank" type="text" data-answer="scrivendoti">, chiamandoti o facendo
-          <input class="blank" type="text" data-answer="qualsiasi"> cosa legata a te mi fa stare
-          <input class="blank" type="text" data-answer="bene"> e, non per fari piangere, devo ammettere che da quando sei andata via la tua mancanza io la sento un bel po'.
-          Io sono un anaffettivo di merda ma se mi prendi in questi momenti ti dico che
-          <input class="blank" type="text" data-answer="adesso"> io vorrei abbracciarti con una leggerezza ed una sincerità
+          e pensare che se ci conosciamo grazie a lei mi viene da dire che questa è l'unica cosa che di buono a fatto nell'estate.
+          Il fatto di avere questo <input class="blank" type="text" data-answer="rapporto"> in così poco tempo,
+          non so te, ma secondo me è una cosa <input class="blank" type="text" data-answer="bellissima">
+          anche perché io scrivendoti, chiamandoti o facendo qualsiasi cosa legata a te mi fa stare
+          <input class="blank" type="text" data-answer="bene"> e, non per fari
+          <input class="blank" type="text" data-answer="piangere">, devo ammettere che da quando sei andata via la tua
+          <input class="blank" type="text" data-answer="mancanza"> io la sento un bel po'.
+          Io sono un <input class="blank" type="text" data-answer="anaffettivo"> di merda ma se mi prendi in questi momenti ti dico che anche io vorrei
+          <input class="blank" type="text" data-answer="abbracciarti"> con una
+          <input class="blank" type="text" data-answer="leggerezza"> ed una
+          <input class="blank" type="text" data-answer="sincerità">
           <input class="blank" type="text" data-answer="unica"> ed assoluta.
-          Sei l'unica persona con la quale mi sono aperto su argomenti per me molto sensibili e lo faccio perché ti voglio un gran
-          <input class="blank" type="text" data-answer="bene"> e perché mi fido
-          <input class="blank" type="text" data-answer="tantissimo"> di te e
-          <input class="blank" type="text" data-answer="anche"> perché spero di non perdere mai questo nostro rapporto.
+          Sei l'unica persona con la quale mi sono <input class="blank" type="text" data-answer="aperto">
+          su argomenti per me molto <input class="blank" type="text" data-answer="sensibili">
+          e lo faccio perché ti voglio un gran <input class="blank" type="text" data-answer="bene">
+          e perché mi <input class="blank" type="text" data-answer="fido"> tantissimo di te e anche perché spero di non
+          <input class="blank" type="text" data-answer="perdere"> mai questo nostro rapporto.
         </div>
       </div>
 
-      <button type="submit">Entra</button>
+      <button type="submit">Apri il messaggio 🎁</button>
       <div id="error-msg"></div>
     </form>
   </div>
@@ -188,6 +221,29 @@
   </div>
 
   <script>
+    // Effetto neve leggera
+    const snowCount = 35;
+    for (let i = 0; i < snowCount; i++) {
+      const flake = document.createElement("div");
+      flake.className = "snowflake";
+      flake.textContent = "❄";
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.fontSize = (Math.random() * 12 + 10) + "px";
+      flake.style.opacity = Math.random() * 0.6 + 0.3;
+      flake.style.animationDuration = (Math.random() * 7 + 6) + "s";
+      flake.style.animationDelay = (Math.random() * 6) + "s";
+      document.body.appendChild(flake);
+    }
+
+    // Normalizza maiuscole, spazi e accenti (es. sincerità / sincerita)
+    function normalizeText(str) {
+      return str
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
     const form = document.getElementById("login-form");
     const usernameInput = document.getElementById("username");
     const blanks = document.querySelectorAll(".blank");
@@ -198,12 +254,12 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault();
 
-      const usernameOk = usernameInput.value.trim().toLowerCase() === "chelecampo";
+      const usernameOk = normalizeText(usernameInput.value) === "chelecampo";
       let allWordsOk = true;
 
       blanks.forEach((input) => {
-        const userWord = input.value.trim().toLowerCase();
-        const expectedWord = input.dataset.answer.trim().toLowerCase();
+        const userWord = normalizeText(input.value);
+        const expectedWord = normalizeText(input.dataset.answer);
 
         if (userWord === expectedWord) {
           input.classList.remove("wrong");
