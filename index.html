@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accesso</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: #f5f5f7;
+      color: #1d1d1f;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: #ffffff;
+      max-width: 760px;
+      width: 100%;
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 1.6rem;
+      text-align: center;
+    }
+
+    .field-group {
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    #username {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 1.5px solid #d2d2d7;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    #username:focus {
+      border-color: #0071e3;
+    }
+
+    .password-text {
+      line-height: 2.2;
+      font-size: 1.02rem;
+      background: #fafafa;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #e5e5ea;
+    }
+
+    .blank {
+      border: none;
+      border-bottom: 2px solid #86868b;
+      background: transparent;
+      padding: 2px 6px;
+      margin: 0 2px;
+      font-size: 1rem;
+      width: 115px;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .blank:focus {
+      border-bottom-color: #0071e3;
+      background: #eef6ff;
+    }
+
+    .blank.correct {
+      border-bottom-color: #28a745;
+      background: #eafaf1;
+    }
+
+    .blank.wrong {
+      border-bottom-color: #dc3545;
+      background: #fdecea;
+    }
+
+    button {
+      margin-top: 24px;
+      width: 100%;
+      padding: 14px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      background: #0071e3;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #005bb5;
+    }
+
+    #error-msg {
+      margin-top: 14px;
+      color: #dc3545;
+      font-weight: 500;
+      text-align: center;
+      min-height: 24px;
+    }
+
+    /* Pagina successiva nascosta finché il login non riesce */
+    #secret-page {
+      display: none;
+      min-height: 300px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCHERMATA DI LOGIN -->
+  <div class="card" id="login-section">
+    <h1>Accedi</h1>
+
+    <form id="login-form">
+      <div class="field-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Inserisci lo username" autocomplete="off" required>
+      </div>
+
+      <div class="field-group">
+        <label>Password (completa il testo)</label>
+        <div class="password-text">
+          Scusa se tu rispondo <input class="blank" type="text" data-answer="adesso">,
+          ma <input class="blank" type="text" data-answer="come"> ti avevo
+          <input class="blank" type="text" data-answer="detto"> a me
+          <input class="blank" type="text" data-answer="qua">
+          <input class="blank" type="text" data-answer="prende"> per un cazzo.
+          Il <input class="blank" type="text" data-answer="fatto"> di tu mi
+          <input class="blank" type="text" data-answer="ringrazi"> per non
+          <input class="blank" type="text" data-answer="abbandonata"> quando come tu
+          <input class="blank" type="text" data-answer="dici"> ti sei
+          <input class="blank" type="text" data-answer="cavata"> dalle
+          <input class="blank" type="text" data-answer="palle"> non ha
+          <input class="blank" type="text" data-answer="senso"> perché come fa
+          <input class="blank" type="text" data-answer="piacere"> a te
+          <input class="blank" type="text" data-answer="scrivere"> a me fa
+          <input class="blank" type="text" data-answer="piacere">
+          <input class="blank" type="text" data-answer="anche"> a me
+          <input class="blank" type="text" data-answer="scrivere"> a te.
+          Da questo lato <input class="blank" type="text" data-answer="ringrazio"> pure io arianna,
+          e <input class="blank" type="text" data-answer="penso"> che se ci conosciamo grazie a lei mi viene da dire che questa è l'unica cosa che di buono a fatto nell'estate.
+          Il fatto di avere questo rapporto in così poco tempo, non so te, ma secondo me è una
+          <input class="blank" type="text" data-answer="bellissima"> anche perché io
+          <input class="blank" type="text" data-answer="scrivendoti">, chiamandoti o facendo
+          <input class="blank" type="text" data-answer="qualsiasi"> cosa legata a te mi fa stare
+          <input class="blank" type="text" data-answer="bene"> e, non per fari piangere, devo ammettere che da quando sei andata via la tua mancanza io la sento un bel po'.
+          Io sono un anaffettivo di merda ma se mi prendi in questi momenti ti dico che
+          <input class="blank" type="text" data-answer="adesso"> io vorrei abbracciarti con una leggerezza ed una sincerità
+          <input class="blank" type="text" data-answer="unica"> ed assoluta.
+          Sei l'unica persona con la quale mi sono aperto su argomenti per me molto sensibili e lo faccio perché ti voglio un gran
+          <input class="blank" type="text" data-answer="bene"> e perché mi fido
+          <input class="blank" type="text" data-answer="tantissimo"> di te e
+          <input class="blank" type="text" data-answer="anche"> perché spero di non perdere mai questo nostro rapporto.
+        </div>
+      </div>
+
+      <button type="submit">Entra</button>
+      <div id="error-msg"></div>
+    </form>
+  </div>
+
+  <!-- PAGINA SUCCESSIVA (VUOTA) -->
+  <div class="card" id="secret-page">
+    <!-- SCRIVI QUI IL TUO TESTO QUANDO SARÀ PRONTO -->
+  </div>
+
+  <script>
+    const form = document.getElementById("login-form");
+    const usernameInput = document.getElementById("username");
+    const blanks = document.querySelectorAll(".blank");
+    const errorMsg = document.getElementById("error-msg");
+    const loginSection = document.getElementById("login-section");
+    const secretPage = document.getElementById("secret-page");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const usernameOk = usernameInput.value.trim().toLowerCase() === "chelecampo";
+      let allWordsOk = true;
+
+      blanks.forEach((input) => {
+        const userWord = input.value.trim().toLowerCase();
+        const expectedWord = input.dataset.answer.trim().toLowerCase();
+
+        if (userWord === expectedWord) {
+          input.classList.remove("wrong");
+          input.classList.add("correct");
+        } else {
+          input.classList.remove("correct");
+          input.classList.add("wrong");
+          allWordsOk = false;
+        }
+      });
+
+      if (usernameOk && allWordsOk) {
+        loginSection.style.display = "none";
+        secretPage.style.display = "block";
+        window.scrollTo(0, 0);
+      } else if (!usernameOk && !allWordsOk) {
+        errorMsg.textContent = "Username errato e alcune parole nel testo non sono corrette.";
+      } else if (!usernameOk) {
+        errorMsg.textContent = "Username errato.";
+      } else {
+        errorMsg.textContent = "Controlla le parole evidenziate in rosso.";
+      }
+    });
+  </script>
+
+</body>
+</html>
